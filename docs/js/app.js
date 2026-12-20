@@ -142,7 +142,7 @@ function vMe(v){
   <div class="hero-wrap"><canvas id="mindfield"></canvas>
     <div class="hero-inner">
       <p class="hero-big">أنا مش بدوّر على فكرة جديدة.<br><em>أنا بدوّر على طريقة أخلّي الفكرة تشتغل.</em></p>
-      <p class="hero-name">${AR.hero.name} <span class="micro">· ٢٤ — مصر</span></p>
+      <p class="hero-name">${AR.hero.name} <span class="micro">· مصر</span></p>
       <p class="hero-roles lat">${esc(AR.hero.roles)}</p>
       <p class="scroll-cue">${AR.hero.scroll} ↓</p>
     </div>
@@ -275,7 +275,7 @@ function vReflection(v){
   +(!S.priv?rv(`<div class="empty">الوضع الخاص مقفول — اللقطات واليوميات مستخبية. دوس <b>خاص</b> فوق عشان تفتح الدفتر.</div>`):"")
   +rv(`<div class="notebook ${S.priv?"":"sens"}"><h3>لقطة الشهر</h3><div class="row"><input type="text" id="snFocus" placeholder="تركيزك دلوقتي" style="flex:1;min-width:160px"><input type="text" id="snLesson" placeholder="أهم درس" style="flex:1;min-width:160px"><button class="btn primary" id="snAdd">سجّل</button></div><div class="row"><button class="chip" id="demoBtn">${S.demo?"اخرج من وضع التجربة":"جرّب ببيانات تجريبية"}</button></div><div id="snList">${snapList()}</div>
   <h3>الأسئلة المفتوحة</h3>${(D["open-questions"]||[]).map(q=>`<p>· <b>${esc(q.q)}</b><br><span class="micro">الوضع الحالي: ${esc(q.default)}</span></p>`).join("")}</div>`)
-  +rv(`<p class="big">أنا مش بحاول أبقى كل حاجة.<br>أنا بحاول أبقى قادر أبني الحياة اللي عايزها.</p><p class="micro">محمد صادق · ٢٤ — مصر · بيبني في العلن. بيتعلم في الخفا. لسه بيفهم.</p><p class="micro">أداة ملاحظة ذاتية — مش تشخيص ولا علاج. لو حاجة تقيلة، كلام مع حد تثق فيه أو مختص خطوة كويسة.</p>`);
+  +rv(`<p class="big">أنا مش بحاول أبقى كل حاجة.<br>أنا بحاول أبقى قادر أبني الحياة اللي عايزها.</p><p class="micro">محمد صادق · مصر · بيبني في العلن. بيتعلم في الخفا. لسه بيفهم.</p><p class="micro">أداة ملاحظة ذاتية — مش تشخيص ولا علاج. لو حاجة تقيلة، كلام مع حد تثق فيه أو مختص خطوة كويسة.</p>`);
   if($("#snAdd"))$("#snAdd").onclick=()=>{const f=$("#snFocus").value.trim(),l=$("#snLesson").value.trim();if(!f&&!l)return;S.snapshots.push({d:new Date().toISOString().slice(0,7),focus:f,lesson:l});save();$("#snList").innerHTML=snapList();$("#snFocus").value="";$("#snLesson").value="";};
   if($("#demoBtn"))$("#demoBtn").onclick=()=>{S.demo=!S.demo;
     if(S.demo&&!S.snapshots.some(s=>s.demo))S.snapshots.push({d:"2026-08",focus:"تجربة — تمركز NEXORA",lesson:"تجربة — التأكد قبل التوسع",demo:true},{d:"2026-09",focus:"تجربة — مصنع الفيديو",lesson:"تجربة — التسليم قبل الكمال",demo:true});
