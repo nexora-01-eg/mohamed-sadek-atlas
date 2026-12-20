@@ -77,6 +77,8 @@ function build(){
   const tag = '<script src="js/app.js"></script>';
   if (!html.includes(tag)) throw new Error("index.html: app.js script tag not found");
   html = html.replace(tag, SHIM.replace("__BUNDLE__", json) + "\n" + tag);
+  /* public build: no "private / local only" badge on a link anyone can open */
+  html = html.replace("</head>", "<style>#privateBadge{display:none!important}</style>\n</head>");
   fs.writeFileSync(path.join(out, "index.html"), html);
 
   fs.copyFileSync(path.join(root, "js", "app.js"), path.join(out, "js", "app.js"));

@@ -12,8 +12,8 @@ html{scroll-behavior:smooth}
 body{background:var(--void);color:var(--bone);font-family:var(--ar);font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .lat{direction:ltr;unicode-bidi:isolate;font-family:var(--lat);letter-spacing:.04em}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
-.skip{position:absolute;left:-999px;top:0;background:var(--bone);color:#000;padding:8px 16px;z-index:200}
-.skip:focus{left:8px;top:8px}
+.skip{position:absolute;top:0;inset-inline-start:8px;transform:translateY(-200%);background:var(--bone);color:#000;padding:8px 16px;z-index:200;transition:transform .15s ease}
+.skip:focus{transform:translateY(0)}
 a{color:var(--champagne)}
 :focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
 /* reveal */

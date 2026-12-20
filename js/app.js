@@ -72,8 +72,11 @@ function route(){
 }
 function observeRv(){
   if(document.body.classList.contains("no-motion"))return;
+  if(typeof IntersectionObserver==="undefined"){$$(".rv").forEach(el=>el.classList.add("on"));return;}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}}),{threshold:.12});
   $$(".rv").forEach(el=>io.observe(el));
+  /* failsafe: whatever is on screen after 1.2s shows, even if the observer never fires */
+  setTimeout(()=>$$(".rv").forEach(el=>{if(el.classList.contains("on"))return;const b=el.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)el.classList.add("on");}),1200);
 }
 const rv=(h,cls)=>`<div class="rv ${cls||""}">${h}</div>`;
 const head=(tag,title,sub)=>rv(`<p class="chapter-tag">${tag}</p><h1 class="title">${title}</h1>${sub?`<p class="lead">${sub}</p>`:""}`);
@@ -138,9 +141,9 @@ function vMe(v){
   v.innerHTML=`
   <div class="hero-wrap"><canvas id="mindfield"></canvas>
     <div class="hero-inner">
-      <p class="hero-big rv">أنا مش بدوّر على فكرة جديدة.<br><em>أنا بدوّر على طريقة أخلّي الفكرة تشتغل.</em></p>
-      <p class="hero-name rv">${AR.hero.name} <span class="micro">· ٢٤ — مصر</span></p>
-      <p class="hero-roles lat rv">${esc(AR.hero.roles)}</p>
+      <p class="hero-big">أنا مش بدوّر على فكرة جديدة.<br><em>أنا بدوّر على طريقة أخلّي الفكرة تشتغل.</em></p>
+      <p class="hero-name">${AR.hero.name} <span class="micro">· ٢٤ — مصر</span></p>
+      <p class="hero-roles lat">${esc(AR.hero.roles)}</p>
       <p class="scroll-cue">${AR.hero.scroll} ↓</p>
     </div>
   </div>
